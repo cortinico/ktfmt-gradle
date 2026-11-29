@@ -4,7 +4,11 @@ This file follows [Keepachangelog](https://keepachangelog.com/) format.
 Please add your entries according to this format.
 
 ## Unreleased
+
+## Version 0.29.0 _(2026-11-29)_
 - Add support for preserveLambdaBreaks formatting option (#532)
+- Gradle to 9.9.2
+- AGP to 9.5.2
 
 ## Version 0.28.0 _(2026-11-06)_
 - Migrate to ktfmt 0.65, which moved to the `org.jetbrains.kotlinx:ktfmt` coordinates and the `org.jetbrains.kotlinx.ktfmt` package. This fixes `Could not initialize class ...format.Parser` failures with Kotlin 2.4.20
