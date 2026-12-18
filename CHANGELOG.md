@@ -4,6 +4,7 @@ This file follows [Keepachangelog](https://keepachangelog.com/) format.
 Please add your entries according to this format.
 
 ## Unreleased
+- Remove the deprecated call to `Configuration.setVisible` when applying the plugin (#567)
 
 ## Version 0.29.0 _(2026-11-29)_
 - Add support for preserveLambdaBreaks formatting option (#532)

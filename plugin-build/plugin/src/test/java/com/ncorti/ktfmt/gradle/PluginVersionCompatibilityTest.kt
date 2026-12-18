@@ -6,6 +6,7 @@ import java.io.File
 import org.gradle.testkit.runner.GradleRunner
 import org.gradle.testkit.runner.TaskOutcome
 import org.junit.jupiter.api.BeforeEach
+import org.junit.jupiter.api.Test
 import org.junit.jupiter.api.io.TempDir
 import org.junit.jupiter.params.ParameterizedTest
 import org.junit.jupiter.params.provider.ValueSource
@@ -18,6 +19,22 @@ internal class PluginVersionCompatibilityTest {
     fun setUp() {
         File(tempDir, "src/main/java").mkdirs()
         File("src/test/resources/jvmProject-version-compatibility").copyRecursively(tempDir)
+    }
+
+    @Test
+    fun `applying the plugin does not trigger Gradle deprecations`() {
+        tempDir
+            .resolve("build.gradle.kts")
+            .writeText("""plugins { id("com.ncorti.ktfmt.gradle") }""")
+
+        val result =
+            GradleRunner.create()
+                .withProjectDir(tempDir)
+                .withPluginClasspath()
+                .withArguments("help", "--warning-mode=fail")
+                .build()
+
+        assertThat(result.task(":help")?.outcome).isEqualTo(TaskOutcome.SUCCESS)
     }
 
     @ParameterizedTest
