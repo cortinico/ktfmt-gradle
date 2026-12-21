@@ -39,7 +39,6 @@ public abstract class KtfmtPlugin : Plugin<Project> {
                         project.objects.named(Usage::class.java, Usage.JAVA_RUNTIME),
                     )
                 }
-                configuration.isVisible = false
                 configuration.isCanBeConsumed = false
             }
 
