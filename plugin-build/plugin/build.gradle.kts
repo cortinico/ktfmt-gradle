@@ -16,8 +16,8 @@ java {
 
 kotlin {
     compilerOptions {
-        apiVersion.set(KotlinVersion.fromVersion("2.0"))
-        languageVersion.set(KotlinVersion.fromVersion("2.0"))
+        apiVersion.set(KotlinVersion.fromVersion("2.2"))
+        languageVersion.set(KotlinVersion.fromVersion("2.2"))
         jvmTarget = JvmTarget.JVM_17
     }
 
