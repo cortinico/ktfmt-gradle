@@ -14,6 +14,7 @@ internal class KtfmtFormatResultTest {
         listOf(
             KtfmtFormatSuccess(File("file1.kt"), true) to "success,true,file1.kt",
             KtfmtFormatSuccess(File("file1.kt"), false) to "success,false,file1.kt",
+            KtfmtFormatSuccess(File("one,two,three.kt"), false) to "success,false,one,two,three.kt",
             KtfmtFormatFailure(File("file2.kt")) to "failure,false,file2.kt",
             KtfmtFormatSkipped(File("file3.kt")) to "skipped,false,file3.kt",
         )
