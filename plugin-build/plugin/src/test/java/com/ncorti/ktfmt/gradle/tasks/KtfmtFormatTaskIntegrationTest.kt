@@ -41,6 +41,28 @@ internal class KtfmtFormatTaskIntegrationTest {
     }
 
     @Test
+    fun `format preserves UTF-8 when the worker uses a different default charset`() {
+        val tempFile = tempDir.createTempFile(content = "val text=\"café\"")
+        tempDir.appendToBuildGradle(
+            """
+            tasks.withType<com.ncorti.ktfmt.gradle.tasks.KtfmtFormatTask>().configureEach {
+                useClassloaderIsolation.set(false)
+                processIsolationJvmArgs.add("-Dfile.encoding=US-ASCII")
+            }
+            """
+                .trimIndent(),
+        )
+
+        GradleRunner.create()
+            .withProjectDir(tempDir)
+            .withPluginClasspath()
+            .withArguments("ktfmtFormatMain")
+            .build()
+
+        assertThat(tempFile.readText()).isEqualTo("val text = \"café\"\n")
+    }
+
+    @Test
     fun `format formats correctly`() {
         val tempFile = tempDir.createTempFile(content = "val answer=42")
         val result =
