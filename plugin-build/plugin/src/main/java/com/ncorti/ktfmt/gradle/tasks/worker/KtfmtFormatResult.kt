@@ -23,11 +23,12 @@ internal sealed class KtfmtFormatResult(open val input: File) {
     }
 
     companion object {
-        fun parse(str: String): KtfmtFormatResult {
-            val pieces = str.split(",")
+        private const val COMPONENT_COUNT = 3
 
-            @Suppress("MagicNumber")
-            check(pieces.size == 3) { "Expected three components; got $str" }
+        fun parse(str: String): KtfmtFormatResult {
+            val pieces = str.split(",", limit = COMPONENT_COUNT)
+
+            check(pieces.size == COMPONENT_COUNT) { "Expected three components; got $str" }
             val (status, wasCorrectlyFormatted, filePath) = pieces
             return when (status) {
                 "success" -> KtfmtFormatSuccess(File(filePath), wasCorrectlyFormatted.toBoolean())

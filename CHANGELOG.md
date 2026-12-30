@@ -4,6 +4,7 @@ This file follows [Keepachangelog](https://keepachangelog.com/) format.
 Please add your entries according to this format.
 
 ## Unreleased
+- Preserve file paths containing commas in formatting results and write formatted Kotlin files as UTF-8 regardless of the JVM default charset (#572)
 - Remove the deprecated call to `Configuration.setVisible` when applying the plugin (#567)
 
 ## Version 0.29.0 _(2026-11-29)_

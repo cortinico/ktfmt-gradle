@@ -10,7 +10,6 @@ import com.ncorti.ktfmt.gradle.util.d
 import com.ncorti.ktfmt.gradle.util.e
 import com.ncorti.ktfmt.gradle.util.i
 import java.io.File
-import java.nio.charset.Charset
 import java.util.UUID
 import org.gradle.api.file.DirectoryProperty
 import org.gradle.api.file.RegularFileProperty
@@ -84,7 +83,7 @@ internal abstract class KtfmtWorkAction : WorkAction<KtfmtWorkAction.KtfmtWorkPa
 
             if (reformatFiles) {
                 logger.i("Reformatting $sourceFile")
-                sourceFile.writeText(formattedContent, Charset.defaultCharset())
+                sourceFile.writeText(formattedContent)
                 return@runCatching KtfmtFormatSuccess(sourceFile, false)
             }
 
